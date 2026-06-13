@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_matches
+    description: "Cleaned and renamed IPL match data. One row per match."
+    columns:
+      - name: match_id
+        description: "Primary key — unique identifier for each match."
+        tests:
+          - unique
+          - not_null
+      - name: season
+        description: "IPL season (e.g. 2008, 2023)."
+        tests:
+          - not_null
+      - name: toss_decision
+        description: "Decision made by toss winner."
+        tests:
+          - accepted_values:
+              values: ['bat', 'field']
+      - name: winner
+        description: "Winning team name. Null when result is no result or tie."
+
+  - name: stg_deliveries
+    description: "Cleaned ball-by-ball delivery data. One row per delivery."
+    columns:
+      - name: match_id
+        description: "Foreign key to stg_matches."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_matches')
+              field: match_id
+      - name: inning
+        description: "Innings number."
+        tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5, 6]
+      - name: batsman_runs
+        description: "Runs scored by the batter off this delivery (excludes extras)."
+        tests:
+          - not_null
+      - name: is_wicket
+        description: "True if a wicket fell on this delivery."
+        tests:
+          - not_null

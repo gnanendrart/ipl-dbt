@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw
+    database: IPL_DB
+    schema: RAW
+    description: "Raw IPL data loaded from PostgreSQL"
+    tables:
+      - name: matches
+        description: "One row per IPL match. 1,095 matches across 16 seasons."
+      - name: deliveries
+        description: "One row per ball bowled. 260,920 deliveries."

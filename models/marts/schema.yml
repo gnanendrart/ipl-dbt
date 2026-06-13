@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: match_summary
+    description: >
+      One row per IPL match. Joins scores from the deliveries grain back up to the
+      match level. Includes toss outcome, first/second innings totals, and result.
+    columns:
+      - name: match_id
+        description: "Primary key."
+        tests:
+          - unique
+          - not_null
+
+  - name: player_batting_stats
+    description: >
+      Season-level batting aggregates per player. One row per batter per season.
+      Includes runs, balls faced, strike rate, average, fours, and sixes.
+    columns:
+      - name: batter
+        tests:
+          - not_null
+      - name: season
+        tests:
+          - not_null
+      - name: total_runs
+        tests:
+          - not_null
+
+  - name: team_season_performance
+    description: >
+      Win/loss record per team per season. Unpivots team1/team2 so each match
+      counts once per team. Includes win percentage.
+    columns:
+      - name: team
+        tests:
+          - not_null
+      - name: season
+        tests:
+          - not_null
+
+  - name: venue_analysis
+    description: >
+      Scoring environment summary per venue. Average innings score, highest/lowest
+      totals, average wickets per innings.
+    columns:
+      - name: venue
+        tests:
+          - not_null
