@@ -13,19 +13,19 @@ dbt project on Snowflake transforming 16 seasons of IPL cricket data (1,095 matc
 
 ```
 models/
-├── staging/          # Views — clean, rename, cast source tables
-│   ├── sources.yml
-│   ├── stg_matches.sql
-│   ├── stg_deliveries.sql
-│   └── schema.yml
-└── marts/            # Tables — analytics-ready aggregates
-    ├── match_summary.sql
-    ├── player_batting_stats.sql
-    ├── team_season_performance.sql
-    ├── venue_analysis.sql
-    └── schema.yml
+├── staging/ # Views — clean, rename, cast source tables
+│ ├── sources.yml
+│ ├── stg_matches.sql
+│ ├── stg_deliveries.sql
+│ └── schema.yml
+└── marts/ # Tables — analytics-ready aggregates
+├── match_summary.sql
+├── player_batting_stats.sql
+├── team_season_performance.sql
+├── venue_analysis.sql
+└── schema.yml
 tests/
-└── assert_positive_runs.sql   # Custom singular test
+└── assert_positive_runs.sql # Custom singular test
 ```
 
 ## Models
@@ -59,27 +59,43 @@ tests/
 ### profiles.yml (~/.dbt/profiles.yml)
 ```yaml
 ipl_dbt:
-  target: dev
-  outputs:
-    dev:
-      type: snowflake
-      account: <your_account>
-      user: <your_user>
-      private_key_path: ~/.ssh/snowflake_key.p8
-      role: ACCOUNTADMIN
-      warehouse: DEV_WH
-      database: IPL_DB
-      schema: DBT_DEV
-      threads: 4
+target: dev
+outputs:
+dev:
+type: snowflake
+account: <your_account>
+user: <your_user>
+private_key_path: ~/.ssh/snowflake_key.p8
+role: ACCOUNTADMIN
+warehouse: DEV_WH
+database: IPL_DB
+schema: DBT_DEV
+threads: 4
 ```
 
 ### Run
 ```bash
-dbt debug       # verify connection
-dbt run         # build all models
-dbt test        # run all 19 tests
-dbt docs generate && dbt docs serve   # view lineage and docs
+dbt debug # verify connection
+dbt run # build all models
+dbt test # run all 19 tests
 ```
+
+## Documentation
+
+dbt generates a full documentation site with an interactive lineage graph, model descriptions, column definitions, and test coverage.
+
+```bash
+dbt docs generate  # build the docs site from your project metadata
+dbt docs serve     # serve at http://localhost:8080
+```
+
+Open `http://localhost:8080` in your browser. From there you can:
+
+- **Lineage graph** — click any model to see its upstream sources and downstream dependents. Useful for understanding how `stg_deliveries` feeds into `player_batting_stats` and `match_summary`.
+- **Model details** — description, compiled SQL, columns, and which tests cover each column.
+- **Test coverage** — see at a glance which models have `unique`, `not_null`, `relationships`, and custom tests applied.
+
+> Note: `dbt docs generate` must be run after `dbt run` so the manifest includes actual row counts and compiled SQL.
 
 ## CI
 
