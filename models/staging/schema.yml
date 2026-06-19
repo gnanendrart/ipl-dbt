@@ -29,8 +29,9 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('stg_matches')
-              field: match_id
+              arguments:
+                to: ref('stg_matches')
+                field: match_id
       - name: inning
         description: "Innings number."
         tests:
